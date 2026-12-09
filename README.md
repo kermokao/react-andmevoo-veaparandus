@@ -22,13 +22,8 @@ Uuri kõigepealt rakenduse failistruktuuri ja komponentide omavahelisi seoseid. 
 - Kursusekaart peab kuvama kursuse nimetuse, kategooria, kestuse ja taseme.
 - Leia, miks osa kursuse andmeid ei ilmu õigesti.
 
-Leitud viga: `src/components/CourseList.jsx` andis kursuse nimetuse edasi prop'ina
-`courseName`, kuid `src/components/CourseCard.jsx` ootas nimega `name`. Kestus
-anti edasi nimega `duration`, kuid kaart ootas nimega `length`. React ei seo
-erineva nimega prop'e automaatselt, seega olid kaardil nimetuse ja kestuse
-väärtused `undefined` ning neid ei kuvatud. Ühtlustasin nimed: loend edastab nüüd
-`title` ja `duration` ning kaart kasutab samu prop'e. Kategooria ja tase olid
-juba õigete nimedega ning neid see viga ei mõjutanud.
+Kursusekaart - vale oli title ja duration muutuja CourseCard.jsx. seal oli name aga peab olema title samamoodi durationiga
+
 
 ### 2. Filtreerimine
 
@@ -36,27 +31,14 @@ juba õigete nimedega ning neid see viga ei mõjutanud.
 - Kategooria valimine peab filtreerima kursusi kategooria järgi.
 - Otsing ja kategooriafilter peavad töötama samaaegselt.
 
-Leitud viga: `src/App.jsx` otsinguvälja `onChange` uuendas `category`-olekut,
-mitte `search`-olekut. Seetõttu muutus otsinguteksti sisestamisel kategooria
-filtri väärtus, samal ajal kui nime järgi filtreeriv `matchesSearch` kasutas
-tühjaks jäänud otsingut. Parandasin sündmuse `setSearch`-ile suunamisega.
-Kategooriafilter kasutab jätkuvalt omaette `category`-olekut ning kursuste
-valik nõuab korraga nii nime- kui kategooriatingimuse täitmist, nii et filtrid
-töötavad koos.
+oli event => setChange aga peab olema setSearch
 
 ### 3. Lemmikud
 
 - Päises kuvatav lemmikute arv peab vastama kursusekaartidel valitud lemmikutele.
 - Kursusekaardil lemmikuks märkimine ja eemaldamine peab muutma sama ühist lemmikute nimekirja.
 
-Leitud vead: `src/App.jsx` paigutas `FavoritesProvider`-i ainult päise ümber,
-nii et kursusekaardid jäid Provider'ist välja ja said Context'i vaikimisi tühja
-lemmikute loendi ning mittetoimiva muutmisfunktsiooni. Seetõttu ei muutunud
-kaartidel lemmikuks märkimisel päise loendur. Tõstsin Provider'i kogu rakenduse
-sisu ümber, nii et päis, rakendus ja kursusekaardid kasutavad sama olekut.
-Lisaks filtreeris lemmikute vaade kursusi tingimusega, mis oli alati väär.
-Nüüd näitab see kursusi, mille ID leidub Context'i `favorites` loendis; lemmiku
-lisamine ja eemaldamine toimub endiselt sama Context'i funktsiooniga.
+oli filtreerimine vaja teha (favorites.includes(course.id)). Siis importida useContext ja FavoriteContext. Defineerida const {favorites} = useContext(FavoritesContext). exportimises return ja teha oli vaja function AppContect.
 
 ### 4. Rakenduse struktuur
 
